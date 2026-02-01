@@ -1,0 +1,13 @@
+package com.cda.fintrack.entites;
+
+public enum AuditAction {
+    USER_CREATED,
+    USER_DISABLED,
+    TRANSACTION_CREATED,
+    TRANSACTION_UPDATED,
+    TRANSACTION_VALIDATED,
+    TRANSACTION_FINALIZED,
+    REPORT_GENERATED,
+    LOGIN_SUCCESS,
+    LOGIN_FAILED
+}

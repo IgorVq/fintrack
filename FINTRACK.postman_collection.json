@@ -1,0 +1,529 @@
+{
+  "info": {
+    "_postman_id": "fcb25cf6-6edf-4249-94d4-97e20c3a321d",
+    "name": "FINTRACK",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42654015"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"manager@manager.com\",\n  \"password\": \"manager\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/fintrack/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "fintrack",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "USERS",
+      "item": [
+        {
+          "name": "GET_Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/users",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/users/4",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"toto\",\n  \"email\": \"toto@toto.com\",\n  \"password\": \"toto\",\n  \"role\": \"COMPTABLE\",\n  \"actif\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/users",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE_User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Aliceee\",\n  \"email\": \"aliceee@test.com\",\n  \"password\": \"secret\",\n  \"role\": \"ADMIN\",\n  \"actif\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/users/2",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SOFTDELETE_User",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Aliceee\",\n  \"email\": \"aliceee@test.com\",\n  \"password\": \"secret\",\n  \"role\": \"ADMIN\",\n  \"actif\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/users/7/disable",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users",
+                "7",
+                "disable"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE_User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/users/8",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "users",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TRANSACTIONS",
+      "item": [
+        {
+          "name": "GET_Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/transactions?start=2026-01-01&end=2026-12-31",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "end",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/transactions/2",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_Transaction",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"montant\": 1200.50,\n  \"type\": \"DEBIT\",\n  \"dateOperation\": \"2026-01-08\",\n  \"categorie\": \"SALAIRE\",\n  \"statut\": \"EN_ATTENTE\",\n  \"createdById\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/transactions",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_Transaction_Validate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"montant\": 1200.50,\n  \"type\": \"CREDIT\",\n  \"dateOperation\": \"2026-01-08\",\n  \"categorie\": \"SALAIRE\",\n  \"statut\": \"EN_ATTENTE\",\n  \"createdById\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/transactions/3/validate",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions",
+                "3",
+                "validate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_Transaction_Finalize",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"montant\": 1200.50,\n  \"type\": \"CREDIT\",\n  \"dateOperation\": \"2026-01-08\",\n  \"categorie\": \"SALAIRE\",\n  \"statut\": \"EN_ATTENTE\",\n  \"createdById\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/transactions/3/finalize",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions",
+                "3",
+                "finalize"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE_Transaction",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"montant\": 1200.50,\n  \"type\": \"CREDIT\",\n  \"dateOperation\": \"2026-01-08\",\n  \"categorie\": \"SALAIRE\",\n  \"statut\": \"EN_ATTENTE\",\n  \"createdById\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/transactions/2",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE_Transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/transactions/3",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transactions",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TRANSACTION-VALIDATIONS",
+      "item": [
+        {
+          "name": "GET_Transaction-validations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/transaction-validations",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transaction-validations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Transaction-validation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/transaction-validations/1",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "transaction-validations",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AUDIT-LOGS",
+      "item": [
+        {
+          "name": "GET_Audit-logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/audit-logs",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Audit-log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/audit-logs/1",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "audit-logs",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "REPORTS",
+      "item": [
+        {
+          "name": "GET_Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/reports?start=2026-01-01&ende=2026-01-31",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "ende",
+                  "value": "2026-01-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjpbeyJhdXRob3JpdHkiOiJST0xFX01BTkFHRVIifV0sInN1YiI6Im1hbmFnZXJAbWFuYWdlci5jb20iLCJpYXQiOjE3Njk3MTc3MjcsImV4cCI6MTc2OTgwNDEyN30.POjKQGtxehKETxfEAoMCknuxenCzrT7frHWyVLvkk9Q",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "URL",
+      "value": ""
+    },
+    {
+      "key": "URL_SHORT",
+      "value": ""
+    }
+  ]
+}
